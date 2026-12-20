@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f1e9">
+<title>Haven</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e9;color:#51483e;font-family:Georgia,serif}
+header{text-align:center;padding:30px 20px 15px}
+h1{font-size:38px;font-weight:normal;letter-spacing:3px;margin:8px}
+.sub{font-size:13px;color:#938577}
+main{max-width:520px;margin:auto;padding:18px}
+h2{font-weight:normal;font-size:25px}
+p{line-height:1.6;color:#776b5e}
+.card{background:#fffdf9;border:1px solid #e9dfd2;border-radius:18px;padding:22px;margin:15px 0}
+button{background:#b5a187;color:white;border:0;border-radius:25px;padding:13px 20px;font-size:15px;margin:7px;cursor:pointer}
+button.secondary{background:#eee6db;color:#655747}
+input,textarea{width:100%;padding:13px;border:1px solid #ded2c3;border-radius:12px;background:#fffdf9;color:#51483e;margin:9px 0;font:15px Georgia}
+.hidden{display:none}
+.symbol{font-size:27px;color:#ad997c}
+.small{font-size:12px;color:#9a8c7d}
+</style>
+</head>
+<body>
+<header>
+<div class="symbol">✧</div>
+<h1>Haven</h1>
+<div class="sub">a peaceful space for faith and reflection</div>
+</header>
+
+<main>
+<section id="welcome">
+<div class="card">
+<h2>Welcome to Haven</h2>
+<p>A place to reconnect with your faith, find guidance and make space for yourself.</p>
+<p>Choose your faith to begin.</p>
+<button onclick="choose('Hinduism')">☼ Hinduism</button>
+<button onclick="choose('Christianity')">✧ Christianity</button>
+<button onclick="choose('Islam')">☾ Islam</button>
+</div>
+</section>
+
+<section id="survey" class="hidden">
+<div class="card">
+<p class="small">YOUR PERSONAL FAITH JOURNEY</p>
+<h2>Let's get to know you.</h2>
+<p>There are no right or wrong answers. This helps Haven understand what kind of guidance may support you.</p>
+<div id="questions"></div>
+<button onclick="finishSurvey()">Finish</button>
+</div>
+</section>
+
+<section id="home" class="hidden">
+<div class="card">
+<p class="small">YOUR FAITH SPACE</p>
+<h2 id="greeting">Welcome to Haven</h2>
+<p id="faith"></p>
+<p id="personal"></p>
+</div>
+<div class="card">
+<h2>Daily reflection</h2>
+<p>Take a moment to pause, breathe and think about what you need today.</p>
+<button onclick="show('reflection')">Reflect</button>
+</div>
+<div class="card">
+<h2>Your journey</h2>
+<button class="secondary" onclick="show('prayer')">Prayer & worship</button>
+<button class="secondary" onclick="show('learn')">Learn about your faith</button>
+<button class="secondary" onclick="show('reflection')">Journal</button>
+<button class="secondary" onclick="show('settings')">Settings</button>
+</div>
+</section>
+
+<section id="reflection" class="hidden">
+<div class="card">
+<h2>Your reflection</h2>
+<p>What is one thing you want to bring into today?</p>
+<textarea placeholder="Write your thoughts here..."></textarea>
+<button onclick="show('home')">Back home</button>
+</div>
+</section>
+
+<section id="prayer" class="hidden">
+<div class="card">
+<h2>Prayer & worship</h2>
+<p>A quiet space to practise your faith. Take a moment for prayer, worship or personal devotion.</p>
+<p id="prayerFaith"></p>
+<button onclick="show('home')">Back home</button>
+</div>
+</section>
+
+<section id="learn" class="hidden">
+<div class="card">
+<h2>Explore your faith</h2>
+<p>Discover teachings, traditions, important stories and the meaning behind your faith.</p>
+<p id="learnFaith"></p>
+<button onclick="show('home')">Back home</button>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h2>Settings</h2>
+<p>Your selected faith: <span id="currentFaith"></span></p>
+<p>You can change your faith selection here.</p>
+<button class="secondary" onclick="changeFaith()">Change faith</button>
+<button onclick="show('home')">Back home</button>
+</div>
+</section>
+</main>
+
+<script>
+let selectedFaith="";
+const questions=[
+"What made you want to reconnect with your faith?",
+"How connected do you currently feel to your faith?",
+"What would you like more guidance with in your life?",
+"Do you ever feel unsure about your beliefs or spiritual journey?",
+"What do you hope to find through prayer or worship?",
+"Would you like to understand your faith more deeply?",
+"What helps you feel peaceful and grounded?",
+"Would you prefer daily reminders or guidance only when you open Haven?",
+"What kind of encouragement would be most helpful to you?",
+"What is one thing you wish you could understand or improve about your faith journey?"
+];
+let answers=[];
+
+function choose(faith){
+selectedFaith=faith;
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("survey").classList.remove("hidden");
+let area=document.getElementById("questions");
+area.innerHTML="";
+questions.forEach((q,i)=>{
+area.innerHTML+=`<label>${i+1}. ${q}</label><textarea id="answer${i}" placeholder="Your answer..."></textarea>`;
+});
+}
+
+function finishSurvey(){
+answers=questions.map((q,i)=>document.getElementById("answer"+i).value);
+document.getElementById("survey").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("faith").textContent="Your selected faith: "+selectedFaith;
+document.getElementById("personal").textContent="Your journey is your own. Haven is here to help you explore your faith at your pace.";
+document.getElementById("prayerFaith").textContent="Explore prayer and worship connected to "+selectedFaith+".";
+document.getElementById("learnFaith").textContent="Explore teachings and traditions from "+selectedFaith+".";
+document.getElementById("currentFaith").textContent=selectedFaith;
+}
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function changeFaith(){
+show("welcome");
+}
+</script>
+</body>
+</html>
